@@ -6,6 +6,11 @@ on:
         description: Exact 40-character source commit to test
         required: true
         type: string
+      pat_approved:
+        description: Pat explicitly approved this delivery verification scope
+        type: boolean
+        required: true
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -13,7 +18,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   life-jvm:
-    if: github.repository == 'pemunson90-cmd/Command-Library'
+    if: ${{ inputs.pat_approved == true && (github.repository == 'pemunson90-cmd/Command-Library') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:

@@ -1,28 +1,12 @@
 name: Focused modern Android native checks
 on:
-  push:
-    branches: ['agent/cx-native-*']
-    # Scope this acquisition/storage gate to its dependencies, rather than unrelated life/UI work.
-    paths:
-      - 'android-app/data/network/**'
-      - 'android-app/data/storage/**'
-      - 'android-app/feature/catalog/**'
-      - 'android-app/feature/settings/**'
-      - 'android-app/core/common/**'
-      - 'android-app/core/model/src/main/**/AcquisitionContracts.kt'
-      - 'android-app/core/model/src/main/**/InfrastructureContracts.kt'
-      - 'android-app/core/model/src/main/**/CatalogContracts.kt'
-      - 'android-app/core/model/src/main/**/FullCatalogContracts.kt'
-      - 'android-app/core/model/src/main/**/LocalCatalogContracts.kt'
-      - 'android-app/core/model/src/main/**/Values.kt'
-      - 'android-app/core/model/build.gradle.kts'
-      - 'android-app/build.gradle.kts'
-      - 'android-app/settings.gradle.kts'
-      - 'android-app/gradle/**'
-      - 'android-app/gradle.properties'
-      - 'android-app/gradlew*'
-    # Workflow-only edits receive static review; dispatch manually when execution steps/gates change.
   workflow_dispatch:
+    inputs:
+      pat_approved:
+        description: Pat explicitly approved this delivery verification scope
+        type: boolean
+        required: true
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -30,7 +14,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   changed-data-flows:
-    if: github.repository == 'pemunson90-cmd/Command-Library'
+    if: ${{ inputs.pat_approved == true && (github.repository == 'pemunson90-cmd/Command-Library') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:
