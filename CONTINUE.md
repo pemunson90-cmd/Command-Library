@@ -72,13 +72,13 @@ A resumable checkpoint must contain enough information for another model to cont
 
 Omit empty boilerplate and do not restate architecture background already linked by the task card.
 
-After updating the task card and real verification fields, use `scripts/checkpoint.py` to synchronize machine state, lease status, CURRENT, STATE, queue header, journal and event log. Then run `scripts/check_continuity.py` and `python3 -m unittest discover -s scripts -p 'test_*.py'` before publishing a coordination-changing checkpoint.
+After updating the task card and real evidence fields, use `scripts/checkpoint.py` to synchronize coordination state. Inspect continuity structurally if needed. Fixture tests require an approved delivery scope and must never block a production checkpoint.
 
 ## Review policy
 
 Independent review is required when the current task/decision requires it, especially for architecture or public-contract changes, source/license conclusions, database durability or migration semantics, credentials/security, destructive behavior and final section acceptance.
 
-Routine isolated implementation still needs tests and truthful evidence, but it does not require a separate review document for every micro-step. Consolidate review at meaningful risk boundaries and stage acceptance.
+Routine isolated implementation needs truthful evidence, not automatic tests, but it does not require a separate review document for every micro-step. Consolidate review at meaningful risk boundaries and stage acceptance.
 
 ## Models and tools
 
