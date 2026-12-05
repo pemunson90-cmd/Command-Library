@@ -1,8 +1,5 @@
-name: Continuity integrity
+name: Explicit continuity source inspection
 on:
-  push:
-    branches: [main, 'agent/**']
-  pull_request:
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,4 +13,4 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 scripts/check_continuity.py
-      - run: python3 -m unittest discover -s scripts -p 'test_*.py'
+      # Historical checkpoint/registry fixtures are archived; no test execution.

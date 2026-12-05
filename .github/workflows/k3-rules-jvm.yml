@@ -1,13 +1,13 @@
 name: K3 rules JVM
 
 on:
-  push:
-    branches: ['agent/k3-rules-integration-01']
-    paths:
-      - 'android-app/feature/rules/**'
-      - '.github/workflows/k3-rules-jvm.yml'
   workflow_dispatch:
-
+    inputs:
+      pat_approved:
+        description: Pat explicitly approved this delivery verification scope
+        type: boolean
+        required: true
+        default: false
 permissions:
   contents: read
 
@@ -21,7 +21,9 @@ env:
 
 jobs:
   rules-jvm:
-    if: github.repository == 'pemunson90-cmd/Command-Library'
+    if: ${{ inputs.pat_approved == true && (github.repository == 'pemunson90-cmd/Command-Library') }}
+    env:
+      PAT_TEST_APPROVED: '1'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -42,7 +44,7 @@ jobs:
       - name: Rules JVM unit tests
         shell: bash
         working-directory: android-app
-        run: bash gradlew --no-daemon --console=plain :feature:rules:check :feature:rules:assembleDebug :data:storage:compileDebugKotlin
+        run: bash gradlew --no-daemon --console=plain :feature:rules:check :feature:rules:testDebugUnitTest :feature:rules:assembleDebug :data:storage:compileDebugKotlin
       - name: Retain authentic generated schema identity in evidence
         shell: bash
         run: |

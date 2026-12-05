@@ -1,12 +1,12 @@
 name: Kotlin build capability
 on:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/kotlin-capability.yml'
-      - 'scripts/kotlin_capability.sh'
-      - 'config/kotlin-android-candidate-lock.json'
   workflow_dispatch:
+    inputs:
+      pat_approved:
+        description: Pat explicitly approved this delivery verification scope
+        type: boolean
+        required: true
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -14,7 +14,9 @@ concurrency:
   cancel-in-progress: false
 jobs:
   capability:
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    if: ${{ inputs.pat_approved == true && (github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')) }}
+    env:
+      PAT_TEST_APPROVED: '1'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:

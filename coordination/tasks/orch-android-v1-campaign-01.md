@@ -1,3 +1,7 @@
+## Current testing execution instruction, 2026-12-04
+
+The owner-authorized testing-regime implementation supersedes earlier automatic gate commands in this task card. Continue current product work without tests; before an actual deliverable, obtain Pat approval for the smallest useful selected verification scope and reuse existing evidence. Checkpoints, commits, branches and fixes are not delivery boundaries. Existing failures and unrun evidence below remain truthful historical records. Product ownership and queue position are unchanged.
+
 # orch-android-v1-campaign-01 — retained Android v1 execution
 
 Status: in_progress. Root `codex-root-replacement-20261015` claimed the explicitly released lease at Pat’s authorized replacement handoff; prior root stopped. D29 authorizes dependency-ready execution across existing K3/M2–M9 scope. The prior K3 card remains the detailed data/download acceptance work, not a blanket prerequisite delaying independent modules.

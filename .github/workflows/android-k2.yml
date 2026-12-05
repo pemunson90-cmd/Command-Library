@@ -1,15 +1,5 @@
 name: Android K2 build and emulator
 on:
-  push:
-    branches: ['main', 'agent/cc-*', 'agent/cx-*']
-    paths: ['android-app/**', '.github/workflows/android-k2.yml']
-  pull_request:
-    branches: ['main']
-    paths:
-      - 'android-app/**'
-      - '.github/workflows/android-k2.yml'
-      - 'scripts/**'
-      - 'config/**'
   workflow_dispatch:
     inputs:
       compatibility_matrix:
@@ -17,6 +7,11 @@ on:
         type: boolean
         default: false
         required: false
+      pat_approved:
+        description: Pat explicitly approved this delivery verification scope
+        type: boolean
+        required: true
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -27,8 +22,10 @@ env:
   SDK_BUILD_TOOLS: 'build-tools;36.0.0'
 jobs:
   jvm-and-assemble:
-    # Recovery work is verified locally; retain the complete PR/main/manual gates.
-    if: github.repository == 'pemunson90-cmd/Command-Library' && !(github.event_name == 'push' && (startsWith(github.ref, 'refs/heads/agent/cx-native-') || startsWith(github.ref, 'refs/heads/agent/cx-thread-recovery-')))
+    # Manual verification only after actual delivery-specific owner consent.
+    if: ${{ inputs.pat_approved == true && (github.repository == 'pemunson90-cmd/Command-Library') }}
+    env:
+      PAT_TEST_APPROVED: '1'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -57,7 +54,7 @@ jobs:
         run: |
           set -euo pipefail
           java -version
-          bash gradlew --no-daemon --console=plain check
+          bash gradlew --no-daemon --console=plain check test
           if [ -f app/build.gradle.kts ]; then
             bash gradlew --no-daemon --console=plain :app:assembleDebug
           elif [ -f data/storage/build.gradle.kts ] || [ -f feature/settings/build.gradle.kts ]; then
@@ -117,7 +114,9 @@ jobs:
   emulator:
     # Syntax/API failures stop here before provisioning the selected emulator configuration(s).
     needs: jvm-and-assemble
-    if: github.repository == 'pemunson90-cmd/Command-Library'
+    if: ${{ inputs.pat_approved == true && (github.repository == 'pemunson90-cmd/Command-Library') }}
+    env:
+      PAT_TEST_APPROVED: '1'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     strategy:
@@ -253,7 +252,9 @@ jobs:
   verified-debug-apk:
     name: Selected-lane verified debug APK
     needs: [jvm-and-assemble, emulator]
-    if: needs.jvm-and-assemble.result == 'success' && needs.emulator.result == 'success'
+    if: ${{ inputs.pat_approved == true && (needs.jvm-and-assemble.result == 'success' && needs.emulator.result == 'success') }}
+    env:
+      PAT_TEST_APPROVED: '1'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:

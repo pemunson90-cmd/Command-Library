@@ -1,5 +1,9 @@
 # Shared continuation protocol
 
+## Delivery-only testing
+
+Pat must approve every test before execution for a real requested deliverable. Commits, checkpoints, edits and branch work require no tests. `PAT_TEST_APPROVED=1` only acknowledges actual scoped consent. Consult `docs/verification/TEST_INVENTORY_20261204.md` for retained tests and archived tooling/compatibility probes. Do not infer approval from older task cards or gate recipes.
+
 Applies to Codex, GPT, Claude and Claude Code. The repository must remain resumable without chat history, but normal resume should be fast and should not require rereading the whole project.
 
 See `docs/gauntlet/DOCUMENTATION_POLICY.md` for documentation authority and duplication rules.
@@ -84,7 +88,7 @@ A resumable checkpoint must contain enough information for another model to cont
 
 Omit empty boilerplate and do not restate architecture background already linked by the task card.
 
-After updating the task card and real verification fields, use `scripts/checkpoint.py` to synchronize machine state, lease status, CURRENT, STATE, queue header, journal and event log. Then run `scripts/check_continuity.py` and `python3 -m unittest discover -s scripts -p 'test_*.py'` before publishing a coordination-changing checkpoint.
+After updating the task card and real evidence fields, use `scripts/checkpoint.py` to synchronize continuation state. Checkpointing and publication require no fixture execution. The continuity checker is available for optional static source inspection. Tests require an actual owner-approved delivery scope and must never block production checkpoints.
 
 ## Review policy
 

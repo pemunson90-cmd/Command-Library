@@ -1,3 +1,4 @@
+Testing rule: Pat must approve actual test execution for a real deliverable. Routine implementation, commits and checkpoints require no tests. Persistent tests need a demonstrated continuing purpose; retired expectations belong in Scrap. Never fabricate a pass or weaken current intended behavior.
 # Role: ui-auditor
 
 Tool-neutral brief. Source of truth for every orchestrator's ui-auditor definition.

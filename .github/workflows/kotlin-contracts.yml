@@ -1,9 +1,12 @@
 name: Kotlin contract compile
 on:
-  push:
-    branches: ['agent/k2-contract-compile']
-    paths: ['android-app/**', 'scripts/verify_kotlin_contracts.py', '.github/workflows/kotlin-contracts.yml']
   workflow_dispatch:
+    inputs:
+      pat_approved:
+        description: Pat explicitly approved this delivery verification scope
+        type: boolean
+        required: true
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -11,7 +14,9 @@ concurrency:
   cancel-in-progress: false
 jobs:
   contracts:
-    if: github.repository == 'pemunson90-cmd/Command-Library' && (github.ref == 'refs/heads/agent/k2-contract-compile' || github.ref == 'refs/heads/main')
+    if: ${{ inputs.pat_approved == true && (github.repository == 'pemunson90-cmd/Command-Library' && (github.ref == 'refs/heads/agent/k2-contract-compile' || github.ref == 'refs/heads/main')) }}
+    env:
+      PAT_TEST_APPROVED: '1'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:

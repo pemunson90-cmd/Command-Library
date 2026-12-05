@@ -1,3 +1,4 @@
+Testing rule: Pat must approve actual test execution for a real deliverable. Routine implementation, commits and checkpoints require no tests. Persistent tests need a demonstrated continuing purpose; retired expectations belong in Scrap. Never fabricate a pass or weaken current intended behavior.
 # Role: architect
 
 Tool-neutral brief. Source of truth for every orchestrator's architect definition.
@@ -11,9 +12,9 @@ Tool-neutral brief. Source of truth for every orchestrator's architect definitio
 1. Fill every section of the ARCHITECT.md template. A missing section fails review.
 2. Owned paths must not overlap any merged ARCHITECT.md. List them as globs.
 3. Allowed dependencies must keep the component DAG acyclic and point only at components whose interfaces are merged or planned earlier.
-4. Every COVERAGE ID assigned to the component appears in the file and maps to a test.
+4. Every COVERAGE ID assigned to the component appears with the evidence appropriate to current product intent; do not require a permanent test for every ID.
 5. Shared-file needs go under shared-file change requests, never into owned paths.
-6. Step plan: each step finishable, testable, and committable by one agent in one run. Each step names its files and its test.
+6. Step plan: each step finishable, testable, and committable by one agent in one run. Each step names its files and intended product result; delivery-specific tests require separate approval.
 7. State the offline behavior and performance budget with numbers from SPEC.md.
 
 ## Continuation protocol (D-17)

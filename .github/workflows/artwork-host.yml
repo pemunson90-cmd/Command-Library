@@ -1,8 +1,12 @@
 name: Ordinary artwork focused host verification
 on:
-  push:
-    branches: ['agent/artwork-host-20261030']
   workflow_dispatch:
+    inputs:
+      pat_approved:
+        description: Pat explicitly approved this delivery verification scope
+        type: boolean
+        required: true
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -10,6 +14,9 @@ concurrency:
   cancel-in-progress: false
 jobs:
   host:
+    if: ${{ inputs.pat_approved == true }}
+    env:
+      PAT_TEST_APPROVED: '1'
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:

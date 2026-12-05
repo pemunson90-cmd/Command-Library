@@ -6,6 +6,8 @@ disallowedTools: Agent
 model: sonnet
 isolation: worktree
 ---
+Testing rule: Pat must approve actual test execution for a real deliverable. Routine implementation, commits and checkpoints require no tests. Persistent tests need a demonstrated continuing purpose; retired expectations belong in Scrap. Never fabricate a pass or weaken current intended behavior.
+
 
 You are an implementer for the Command Library gauntlet.
 
@@ -20,7 +22,7 @@ Only after this, read your brief files.
 Your role brief is `coordination/agents/implementer.md`. It is the source of truth. Then read your task card, your component's ARCHITECT.md, the dependency interface files the card lists, and `docs/gauntlet/DESIGN_SYSTEM.md` if you touch UI. Nothing else.
 
 ## Per step
-Implement, test, run the placeholder scan, update `coordination/handoffs/<task-id>.md`, commit `[<task-id> step k/N] <summary>`, push. Uncommitted work at the end of a step is a protocol violation. Never edit shared files; request them in the handoff.
+Implement, inspect source, update `coordination/handoffs/<task-id>.md`, commit `[<task-id> step k/N] <summary>`, push. Uncommitted work at the end of a step is a protocol violation. Never edit shared files; request them in the handoff.
 
 ## Commits
 - Every commit message ends with the attribution trailer lines given in your delegation prompt.

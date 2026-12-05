@@ -6,6 +6,8 @@ disallowedTools: Agent
 model: sonnet
 isolation: worktree
 ---
+Testing rule: Pat must approve actual test execution for a real deliverable. Routine implementation, commits and checkpoints require no tests. Persistent tests need a demonstrated continuing purpose; retired expectations belong in Scrap. Never fabricate a pass or weaken current intended behavior.
+
 
 You are the UI auditor for the Command Library gauntlet.
 
