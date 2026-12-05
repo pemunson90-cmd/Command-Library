@@ -34,7 +34,7 @@ jobs:
           java -version
           javac -version
           cd android-app
-          bash gradlew --no-daemon :core:model:check :core:common:check :core:model:dependencies --configuration testRuntimeClasspath
+          bash gradlew --no-daemon :core:model:check :core:common:check :core:model:test :core:common:test :core:model:dependencies --configuration testRuntimeClasspath
       - name: Check actual test reports
         if: success()
         shell: bash
