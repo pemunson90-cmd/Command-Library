@@ -22,8 +22,10 @@ env:
   SDK_BUILD_TOOLS: 'build-tools;36.0.0'
 jobs:
   jvm-and-assemble:
-    # Recovery work is verified locally; retain the complete PR/main/manual gates.
-    if: ${{ inputs.pat_approved == true && (github.repository == 'pemunson90-cmd/Command-Library' && !(github.event_name == 'push' && (startsWith(github.ref, 'refs/heads/agent/cx-native-') || startsWith(github.ref, 'refs/heads/agent/cx-thread-recovery-')))) }}
+    # Manual verification only after actual delivery-specific owner consent.
+    if: ${{ inputs.pat_approved == true && (github.repository == 'pemunson90-cmd/Command-Library') }}
+    env:
+      PAT_TEST_APPROVED: '1'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -52,7 +54,7 @@ jobs:
         run: |
           set -euo pipefail
           java -version
-          bash gradlew --no-daemon --console=plain check
+          bash gradlew --no-daemon --console=plain check test
           if [ -f app/build.gradle.kts ]; then
             bash gradlew --no-daemon --console=plain :app:assembleDebug
           elif [ -f data/storage/build.gradle.kts ] || [ -f feature/settings/build.gradle.kts ]; then
@@ -113,6 +115,8 @@ jobs:
     # Syntax/API failures stop here before provisioning the selected emulator configuration(s).
     needs: jvm-and-assemble
     if: ${{ inputs.pat_approved == true && (github.repository == 'pemunson90-cmd/Command-Library') }}
+    env:
+      PAT_TEST_APPROVED: '1'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     strategy:
@@ -249,6 +253,8 @@ jobs:
     name: Selected-lane verified debug APK
     needs: [jvm-and-assemble, emulator]
     if: ${{ inputs.pat_approved == true && (needs.jvm-and-assemble.result == 'success' && needs.emulator.result == 'success') }}
+    env:
+      PAT_TEST_APPROVED: '1'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:

@@ -1,5 +1,9 @@
 # Shared continuation protocol
 
+## Delivery-only testing
+
+Pat must approve every test before execution for a real requested deliverable. Commits, checkpoints, edits and branch work require no tests. `PAT_TEST_APPROVED=1` only acknowledges actual scoped consent. Consult `docs/verification/TEST_INVENTORY_20261204.md` for retained tests and archived tooling/compatibility probes. Do not infer approval from older task cards or gate recipes.
+
 ## Main integration routing
 
 This main checkout contains the accepted frozen foundation. Active development, state, lease and component assignments live on `agent/cx-thread-recovery-20261013`. Fetch that branch and read its entrypoint and live coordination before any write or assignment. This main routing snapshot and historical locks are not a takeover invitation; root retains exclusive active development and final merge authority. Newer recovery product work is not yet integrated, and Android v1 is incomplete.

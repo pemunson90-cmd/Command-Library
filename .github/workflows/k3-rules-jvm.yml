@@ -22,6 +22,8 @@ env:
 jobs:
   rules-jvm:
     if: ${{ inputs.pat_approved == true && (github.repository == 'pemunson90-cmd/Command-Library') }}
+    env:
+      PAT_TEST_APPROVED: '1'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -42,7 +44,7 @@ jobs:
       - name: Rules JVM unit tests
         shell: bash
         working-directory: android-app
-        run: bash gradlew --no-daemon --console=plain :feature:rules:check :feature:rules:assembleDebug :data:storage:compileDebugKotlin
+        run: bash gradlew --no-daemon --console=plain :feature:rules:check :feature:rules:testDebugUnitTest :feature:rules:assembleDebug :data:storage:compileDebugKotlin
       - name: Retain authentic generated schema identity in evidence
         shell: bash
         run: |

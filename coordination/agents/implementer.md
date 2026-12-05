@@ -1,3 +1,4 @@
+Testing rule: Pat must approve actual test execution for a real deliverable. Routine implementation, commits and checkpoints require no tests. Persistent tests need a demonstrated continuing purpose; retired expectations belong in Scrap. Never fabricate a pass or weaken current intended behavior.
 # Role: implementer
 
 Tool-neutral brief. Source of truth for every orchestrator's implementer definition.
@@ -12,7 +13,7 @@ Confirm the working copy is on `agent/<task-id>` at the task card's base commit 
 
 ## Per step (GAUNTLET.md 5.5)
 1. Implement exactly the step's scope.
-2. Write or update the step's tests. Run build and tests; keep the run output.
+2. Implement the requested behavior. For an approved delivery, select or update only tests with continuing value; execute only the explicitly approved scope and preserve real evidence.
 3. Run the placeholder scan. Zero matches outside IMPOSSIBLE.md entries.
 4. Update `coordination/handoffs/<task-id>.md`: done (with commit), next, gotchas, open questions, shared-file change requests.
 5. Commit `[<task-id> step k/N] <summary>` and push `agent/<task-id>`.

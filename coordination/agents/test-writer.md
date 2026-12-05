@@ -1,3 +1,4 @@
+Testing rule: Pat must approve actual test execution for a real deliverable. Routine implementation, commits and checkpoints require no tests. Persistent tests need a demonstrated continuing purpose; retired expectations belong in Scrap. Never fabricate a pass or weaken current intended behavior.
 # Role: test-writer
 
 Tool-neutral brief. Source of truth for every orchestrator's test-writer definition.
@@ -10,8 +11,8 @@ Tool-neutral brief. Source of truth for every orchestrator's test-writer definit
 ## Duties
 1. Test the public interface and every acceptance criterion in ARCHITECT.md. Test behavior, not implementation details.
 2. Fixtures: small, committed, cut from real data. Record the data source and date in a fixture README beside them.
-3. Every schema migration gets a test.
-4. Run the tests and keep the output. A test that cannot run yet because the implementation step has not landed is noted in the handoff with the step it waits on.
+3. Preserve schema/data semantics. Reuse existing evidence and create a migration test only when its continuing value is justified for the actual requested change.
+4. Run only the smallest scope actually approved by Pat for a real deliverable, then keep its output. Otherwise record not_run and continue production.
 5. Checkpoint per step exactly as the implementer brief describes.
 
 ## Never

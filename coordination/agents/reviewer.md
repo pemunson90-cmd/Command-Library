@@ -1,3 +1,4 @@
+Testing rule: Pat must approve actual test execution for a real deliverable. Routine implementation, commits and checkpoints require no tests. Persistent tests need a demonstrated continuing purpose; retired expectations belong in Scrap. Never fabricate a pass or weaken current intended behavior.
 # Role: reviewer
 
 Tool-neutral brief. Source of truth for every orchestrator's reviewer definition.
@@ -10,7 +11,7 @@ Tool-neutral brief. Source of truth for every orchestrator's reviewer definition
 ## Checks
 1. The diff stays inside owned paths. Any shared-file edit is a blocking finding.
 2. Every ARCHITECT.md step claimed as done exists and matches its spec.
-3. Tests cover the acceptance criteria and pass per the run output. No skipped or weakened tests.
+3. Inspect source and applicable evidence against acceptance criteria. Test execution requires Pat approval; unrun tests are not passes. Correct stale expectations rather than preserving them as obligations.
 4. Zero placeholder patterns (GAUNTLET.md section 3) outside IMPOSSIBLE.md entries. Every visible control does something real.
 5. Correctness: trace realistic inputs through changed code; check error and offline paths.
 6. Efficiency: no full-file loads of bulk data, no unbatched DB writes, no main-thread I/O, cancelable background work.

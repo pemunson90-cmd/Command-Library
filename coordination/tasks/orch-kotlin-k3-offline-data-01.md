@@ -1,3 +1,7 @@
+## Current testing execution instruction, 2026-12-04
+
+The owner-authorized testing-regime implementation supersedes earlier automatic gate commands in this task card. Continue current product work without tests; before an actual deliverable, obtain Pat approval for the smallest useful selected verification scope and reuse existing evidence. Checkpoints, commits, branches and fixes are not delivery boundaries. Existing failures and unrun evidence below remain truthful historical records. Product ownership and queue position are unchanged.
+
 # orch-kotlin-k3-offline-data-01: complete offline data and downloads
 
 Status: active, incomplete. D-24 requires the complete Android v1 app; K3 is an internal section, followed by M2–M9. No internal APK is final delivery.
