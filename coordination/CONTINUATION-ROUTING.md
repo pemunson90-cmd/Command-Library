@@ -38,7 +38,7 @@ Packets include only task, branch/base SHA, merged dependency SHAs, exact paths,
 
 Root inspects each diff and real test evidence, handles shared-file requests, schedules independent risk review, and merges only the reviewed/tested exact candidate. Store concise requirement-to-code/test evidence in the existing audit, not a competing definition of scope. Completed locks are released; the next runnable task receives a new lock before writing.
 
-After a global ownership, dependency, blocker or acceptance change, update the current task and use checkpoint.py to synchronize pointers. Run check_continuity.py and the script unittest suite before publishing. Long-running work receives meaningful user updates at least every 60 seconds. A check-in is answered directly, then execution resumes.
+After a global ownership, dependency, blocker or acceptance change, update the current task and use checkpoint.py to synchronize pointers. The continuity checker and script unittest suite are archived (Scrap/test-purge-20261212/WHY.md, Pat's Dec 9 testing rule); no check runs before publishing. Long-running work receives meaningful user updates at least every 60 seconds. A check-in is answered directly, then execution resumes.
 
 Finished means every retained spec feature works, download actions work, no placeholders/fake-success adapters remain, required checks pass, signing is verified against the approved canonical certificate, and device evidence is recorded honestly. Small visual preferences may remain for Pat's final audit; missing functionality cannot be deferred under a polish label.
 

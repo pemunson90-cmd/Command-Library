@@ -45,6 +45,6 @@ google-services.json
 .claude/worktrees/
 .claude/settings.local.json
 
-# Python bytecode (scripts/check_continuity.py tests)
+# Python bytecode
 __pycache__/
 *.pyc

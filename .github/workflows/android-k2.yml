@@ -62,22 +62,6 @@ jobs:
           else
             echo 'Core-only revision: no Android module to assemble.'
           fi
-      - name: Count executed JVM tests
-        shell: bash
-        run: |
-          python3 - <<'PY'
-          import pathlib, xml.etree.ElementTree as ET
-          reports = [p for p in pathlib.Path('android-app').glob('**/build/test-results/**/TEST-*.xml')]
-          assert reports, 'No executed JVM test reports'
-          total = failures = skipped = 0
-          for p in reports:
-              r = ET.parse(p).getroot()
-              total += int(r.get('tests', 0))
-              failures += sum(max(int(r.get(kind + 's', 0)), sum(case.find(kind) is not None for case in r.iter('testcase'))) for kind in ('failure', 'error'))
-              skipped += max(int(r.get('skipped', 0)), sum(case.find('skipped') is not None for case in r.iter('testcase')))
-          print('JVM test reports:', len(reports), 'tests:', total, 'failures+errors:', failures, 'skipped:', skipped)
-          assert total - skipped > 0 and failures == 0 and skipped == 0
-          PY
       - name: APK checksum and 16 KiB ZIP alignment
         shell: bash
         run: |
@@ -232,9 +216,6 @@ jobs:
           print('Instrumentation total tests:', total, 'failures+errors:', failures, 'skipped:', skipped)
           assert failures == 0 and skipped == 0
           PY
-      - name: Collect synthetic visual captures
-        if: always() && steps.gate.outputs.run == 'true'
-        run: python3 scripts/collect_visual_captures.py --adb "$ANDROID_HOME/platform-tools/adb"
       - name: Retain evidence
         if: always() && steps.gate.outputs.run == 'true'
         # actions/upload-artifact v7.0.2; official release/tag commit observed 2026-10-11.

@@ -1,3 +1,15 @@
+# Current test inventory (superseded 2026-12-12)
+
+Pat's Dec 9 2026 rule: bare minimum testing; duplicate, redundant and prove-a-point tests go to the archive with a note. No save tests (only exception: back out of a game and resume it in the same APK).
+
+Kept, and the only test source left in any Gradle source set:
+
+- `android-app/app/src/androidTest/kotlin/com/architectpsg/commandlibrary/AppLaunchTest.kt`: launches the real app on a device (MainActivity, real graph, Room, settings). Runs only through `connectedDebugAndroidTest` with actual Pat approval (root build gate `PAT_TEST_APPROVED`).
+
+No back-out/resume check exists in the APK. Everything else (376 test sources, fixtures and helpers, 6 check scripts, 9 test-only workflows) moved to `Scrap/test-purge-20261212/` with one reason per file in `Scrap/test-purge-20261212/WHY.md`. The inventory below is the Dec 4 record and is kept for history only.
+
+---
+
 # Static testing inventory audit, 2026-12-04
 
 Base: `acdb085eb05d6a88e81e526c6b7c9f5a84c6b4a7`. No tests, builds, Gradle tasks, emulators or application code executed. Source, assertion declarations, workflow/manifests and Git diff reviewed statically.

@@ -97,22 +97,3 @@ dependencies {
 
     debugImplementation(libs.compose.ui.test.manifest)
 }
-
-// Reuse independently exported old schema fixtures for actual Room upgrade checks.
-tasks.withType<Test>().configureEach {
-    val oldDeckSchema = storageProject.file("src/test/resources/search-projection-schema9.sql")
-    inputs.file(oldDeckSchema)
-    systemProperty("commandlibrary.schema9.fixture", oldDeckSchema.absolutePath)
-    val inventoryBase = storageProject.file("src/test/resources/deck-edits-schema11.sql")
-    inputs.file(inventoryBase)
-    systemProperty("commandlibrary.schema11.fixture", inventoryBase.absolutePath)
-    val inventoryPrevious = storageProject.file("src/test/resources/inventory-schema12.sql")
-    inputs.file(inventoryPrevious)
-    systemProperty("commandlibrary.schema12.fixture", inventoryPrevious.absolutePath)
-    val versionsPrevious = storageProject.file("src/test/resources/inventory-schema13.sql")
-    inputs.file(versionsPrevious)
-    systemProperty("commandlibrary.schema13.fixture", versionsPrevious.absolutePath)
-    val draftsPrevious = storageProject.file("src/test/resources/deck-versions-schema14.sql")
-    inputs.file(draftsPrevious)
-    systemProperty("commandlibrary.schema14.fixture", draftsPrevious.absolutePath)
-}

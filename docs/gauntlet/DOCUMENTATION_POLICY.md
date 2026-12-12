@@ -70,7 +70,7 @@ A global checkpoint must still be enough for another model to resume without cha
 
 Omit empty boilerplate. Do not repeat architecture background that already exists in the task card or linked docs.
 
-Use `scripts/checkpoint.py` after updating the task card and any real verification fields. It synchronizes machine state, lease status, CURRENT, STATE, queue header, journal and event log. Then run `scripts/check_continuity.py` and the script unit tests before publishing a checkpoint that changes coordination state.
+Use `scripts/checkpoint.py` after updating the task card and any real verification fields. It synchronizes machine state, lease status, CURRENT, STATE, queue header, journal and event log. The continuity checker and script unit tests were archived on 2026-12-12 under Pat's Dec 9 testing rule (see `Scrap/test-purge-20261212/WHY.md`); do not run them as a checkpoint step.
 
 ## Review policy
 
